@@ -1,0 +1,625 @@
+/* =========================================================
+   Code9626 — look of the site
+   Black and white base, orange for important points only.
+   Sections: theme values, top bar, layout, text, code cards,
+   tables, pager, editor window, small screens.
+   ========================================================= */
+
+/* ---------- Theme tokens ----------
+   All colours are named here once. Change a value here and
+   every part of the site follows it.
+   ---------------------------------------------------------- */
+:root {
+  /* Black and white base */
+  --primary: #ffffff;
+  --primary-strong: #ffffff;
+  --on-primary: #0b0b0b;
+  --neutral-soft: rgba(255, 255, 255, 0.08);
+
+  /* Orange: for important points only */
+  --accent: #ff9040;
+  --accent-soft: rgba(255, 144, 64, 0.13);
+
+  /* Dark surfaces */
+  --bg: #0b0b0b;
+  --surface: #121212;
+  --surface-2: #1a1a1a;
+  --surface-3: #242424;
+  --line: #2c2c2c;
+  --text: #f2f2f2;
+  --muted: #a3a3a3;
+  --faint: #7a7a7a;
+
+  --radius: 10px;
+  --font: "Satoshi", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", "Consolas", "SFMono-Regular", Menlo, monospace;
+
+  /* Material Design 2 theme values for the MDC components */
+  --mdc-theme-primary: #ffffff;
+  --mdc-theme-on-primary: #0b0b0b;
+  --mdc-theme-secondary: #ff9040;
+  --mdc-theme-on-secondary: #1a0d00;
+  --mdc-theme-surface: #1a1a1a;
+  --mdc-theme-on-surface: #f2f2f2;
+  --mdc-theme-background: #0b0b0b;
+  --mdc-typography-font-family: "Satoshi", "Segoe UI", system-ui, sans-serif;
+}
+
+/* Every element counts the border inside its width. */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; background: var(--bg); }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 16px;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: rgba(255, 144, 64, 0.3); color: #fff; }
+
+a { color: #f2f2f2; text-decoration-thickness: 1px; }
+a:hover { color: var(--accent); }
+
+/* ---------- Top bar (MD2 app bar look) ----------
+   Sticks to the top of the window while the page scrolls.
+   ---------------------------------------------------------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  height: 64px;
+  padding: 0 16px 0 20px;
+  background: #000;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  flex-shrink: 0;
+}
+
+/* Logo mark: white at rest, orange on hover, black on press.
+   The SVG path uses currentColor, so only the colour changes. */
+.logo-mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: #d9d9d9;
+  border-radius: 8px;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.logo-mark svg { width: 100%; height: 100%; display: block; }
+.logo-mark:hover { color: #ff7e28; }
+.logo-mark:active { color: #000; background: rgba(255, 255, 255, 0.75); }
+
+/* Brand text: a slash in grey, "varun.dev" in white,
+   "/9626_JS" in orange. Each part is a link. */
+.logo-text { font-size: 19px; letter-spacing: 0.2px; font-weight: 500; white-space: nowrap; }
+.logo-site { color: var(--text); font-weight: 500; text-decoration: none; }
+.logo-course { color: var(--accent); font-weight: 900; text-decoration: none; }
+.logo-site:hover { color: #fff; text-decoration: underline; }
+.logo-course:hover { color: #ffb37a; }
+
+.topnav {
+  display: flex;
+  gap: 2px;
+  flex: 1;
+}
+.topnav .mdc-button {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 8px;
+  color: var(--muted);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+.topnav .mdc-button:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+.topnav .mdc-button .mdc-button__label { z-index: 1; }
+
+.topbar-right { display: flex; align-items: center; gap: 10px; }
+
+.badge {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  color: #e6e6e6;
+  background: var(--neutral-soft);
+  border: 1px solid #3a3a3a;
+  padding: 5px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.mdc-icon-button { color: var(--text); }
+.mdc-icon-button .material-icons { font-size: 24px; }
+#menuBtn { display: none; }
+
+/* ---------- Layout ----------
+   A fixed side menu on the left and the page text on the right.
+   ---------------------------------------------------------- */
+.shell {
+  display: grid;
+  grid-template-columns: 272px minmax(0, 1fr);
+}
+
+.sidebar {
+  position: sticky;
+  top: 64px;
+  height: calc(100vh - 64px);
+  overflow-y: auto;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  padding: 18px 12px 30px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface-3) transparent;
+}
+
+/* MD2 filled text field, dark: the side menu search box */
+.search-field {
+  width: 100%;
+  margin-bottom: 16px;
+}
+.mdc-text-field--filled:not(.mdc-text-field--disabled) {
+  background-color: var(--surface-2);
+  border-radius: 8px;
+}
+.mdc-text-field--filled:not(.mdc-text-field--disabled):hover { background-color: #202020; }
+.mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-text-field__input {
+  color: var(--text);
+  caret-color: var(--accent);
+  font-family: var(--font);
+  font-size: 14px;
+}
+.mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-floating-label { color: var(--muted); }
+.mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-floating-label--float-above { color: #fff; }
+.mdc-text-field--with-leading-icon .mdc-text-field__icon--leading { color: var(--faint); }
+.mdc-text-field--filled .mdc-line-ripple::before { border-bottom-color: var(--line); }
+.mdc-text-field:not(.mdc-text-field--disabled) .mdc-line-ripple::after { border-bottom-color: #fff; }
+
+.nav-group-title {
+  margin: 18px 10px 6px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--faint);
+  font-weight: 700;
+}
+
+#sidebarNav a {
+  display: block;
+  padding: 8px 10px;
+  margin: 2px 0;
+  border-radius: 8px;
+  color: #c8c8c8;
+  text-decoration: none;
+  font-size: 14.5px;
+  border-left: 3px solid transparent;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+#sidebarNav a:hover { background: var(--surface-2); color: #fff; }
+#sidebarNav a.active {
+  background: var(--neutral-soft);
+  color: #fff;
+  font-weight: 700;
+  border-left-color: var(--accent);
+}
+#sidebarNav a.hidden { display: none; }
+#sidebarNav .nav-group-title.hidden { display: none; }
+
+.sidebar-foot {
+  margin: 24px 10px 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--faint);
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+/* ---------- Content ----------
+   The main column of text: headings, paragraphs and lists.
+   ---------------------------------------------------------- */
+.content {
+  padding: 38px 48px 90px;
+  min-width: 0;
+}
+
+#page { max-width: 880px; }
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 38px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: #fff;
+}
+
+.lede {
+  font-size: 18px;
+  color: var(--muted);
+  margin: 0 0 28px;
+  line-height: 1.65;
+}
+
+h2 {
+  margin: 42px 0 12px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+  scroll-margin-top: 84px;
+}
+
+h3 { margin: 26px 0 8px; font-size: 17px; font-weight: 700; color: #ededed; }
+
+p { line-height: 1.75; margin: 0 0 14px; }
+
+ul, ol { line-height: 1.8; padding-left: 22px; margin: 0 0 16px; }
+li { margin: 4px 0; }
+li::marker { color: #bdbdbd; }
+
+/* Orange = important point: bold words, marks and inline code */
+strong, b { color: var(--accent); font-weight: 700; }
+mark {
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  background: var(--accent-soft);
+  padding: 2px 6px;
+  border-radius: 5px;
+  color: #ffb37a;
+}
+
+pre code { background: none; padding: 0; color: inherit; }
+
+kbd {
+  font-family: var(--mono);
+  font-size: 12px;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 1px 6px;
+  background: var(--surface-3);
+  color: var(--text);
+}
+
+/* Callouts: the boxed notes and warnings */
+.callout {
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 8px 8px 0;
+  padding: 14px 18px;
+  margin: 20px 0;
+  font-size: 15px;
+  color: #f4e8de;
+}
+.callout p:last-child { margin-bottom: 0; }
+.callout strong { color: var(--accent); }
+
+.callout.warn {
+  border-left-color: #ffc247;
+  background: rgba(255, 194, 71, 0.1);
+  color: #f7ecd4;
+}
+.callout.warn strong { color: #ffc247; }
+
+/* Example blocks (MD2 card): the frame around each code sample */
+.example {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin: 18px 0 24px;
+  background: var(--surface-2);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+.example.mdc-card {
+  background-color: var(--surface-2);
+  border-radius: var(--radius);
+}
+.example-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px 8px 16px;
+  background: #232323;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 700;
+  color: #dcdcdc;
+}
+
+/* MD2 buttons: white buttons with black text */
+.mdc-button {
+  font-family: var(--font);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 700;
+  border-radius: 6px;
+}
+.mdc-button__label { z-index: 1; }
+.mdc-button .material-icons.mdc-button__icon { font-size: 18px; margin-right: 4px; }
+
+.mdc-button--raised:not(:disabled) { box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5); }
+
+.tryit.mdc-button,
+.btn-run.mdc-button--raised,
+.pager-btn.mdc-button--raised {
+  background-color: #fff;
+  color: #0b0b0b;
+}
+.tryit.mdc-button {
+  height: 32px;
+  padding: 0 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.tryit.mdc-button:hover,
+.btn-run.mdc-button--raised:hover,
+.pager-btn.mdc-button--raised:hover {
+  background-color: #e2e2e2;
+}
+
+pre {
+  margin: 0;
+  padding: 18px;
+  overflow: auto;
+  max-height: 460px;
+  font-family: var(--mono);
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: #e0e0e0;
+  background: #0e0e0e;
+  tab-size: 2;
+  scrollbar-width: thin;
+}
+
+/* Syntax colours inside the code samples.
+   Prism wraps each part of the code in a span with a token name.
+   The colours follow the dark theme of VS Code. */
+pre code {
+  background: none;
+  padding: 0;
+  border: 0;
+  color: #d4d4d4;
+  font-size: inherit;
+  font-family: inherit;
+}
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata { color: #6a9955; font-style: italic; }
+
+.token.punctuation { color: #d4d4d4; }
+
+.token.tag,
+.token.deleted { color: #569cd6; }
+.token.tag .token.punctuation { color: #808080; }
+
+.token.attr-name,
+.token.property,
+.token.class-name,
+.token.variable { color: #9cdcfe; }
+
+.token.attr-value,
+.token.string,
+.token.char,
+.token.inserted { color: #ce9178; }
+
+.token.keyword,
+.token.control,
+.token.directive { color: #c586c0; }
+
+.token.boolean,
+.token.number,
+.token.constant { color: #b5cea8; }
+
+.token.function { color: #dcdcaa; }
+
+.token.operator,
+.token.entity,
+.token.url { color: #d4d4d4; }
+
+/* Tables: reference lists on the pages */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0 24px;
+  font-size: 14.5px;
+  background: var(--surface);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td {
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+th { background: var(--surface-2); font-weight: 700; color: #fff; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: #171717; }
+td code { white-space: nowrap; }
+
+/* Chips: the small rounded links on the first page */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 24px; }
+.chip {
+  font-size: 12.5px;
+  font-weight: 500;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: #cfcfcf;
+  padding: 6px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+}
+.chip:hover { background: var(--neutral-soft); border-color: #fff; color: #fff; }
+
+/* Pager: Previous and Next buttons at the bottom of a page */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 880px;
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.pager-btn.mdc-button--raised {
+  height: 42px;
+  padding: 0 20px;
+  font-size: 14.5px;
+}
+.pager-btn[hidden] { display: none; }
+.pager-btn.prev { margin-right: auto; }
+.pager-btn.next { margin-left: auto; }
+
+/* ---------- Try it dialog ----------
+   The editor window: dark cover, head bar, code box and output.
+   ---------------------------------------------------------- */
+.tryit-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.78);
+  padding: 22px;
+  display: flex;
+}
+.tryit-overlay[hidden] { display: none; }
+
+.tryit-dialog {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1280px;
+  margin: auto;
+  height: calc(100vh - 44px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.tryit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px 8px 18px;
+  background: #1a1a1a;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+}
+.tryit-title { font-weight: 700; font-size: 15px; }
+.tryit-actions { display: flex; align-items: center; gap: 4px; }
+
+.btn.mdc-button { height: 36px; padding: 0 14px; font-size: 13.5px; }
+.btn-ghost.mdc-button { color: var(--muted); }
+.btn-ghost.mdc-button:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+#closeBtn { margin-left: 4px; }
+
+.tryit-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  flex: 1;
+  min-height: 0;
+}
+
+#code {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-right: 1px solid var(--line);
+  padding: 18px;
+  resize: none;
+  font-family: var(--mono);
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #e6e6e6;
+  background: #0e0e0e;
+  outline: none;
+  tab-size: 2;
+  white-space: pre;
+  overflow: auto;
+}
+
+.tryit-output {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #fff;
+}
+.tryit-output-head {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+  color: #b0b0b0;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  background: #232323;
+}
+#result {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: #fff;
+}
+
+/* ---------- Responsive ----------
+   Under 900 px the side menu becomes a drawer and the editor
+   stacks the code above the output.
+   ---------------------------------------------------------- */
+@media (max-width: 900px) {
+  .topnav { display: none; }
+  #menuBtn { display: inline-flex; }
+  .badge { display: none; }
+
+  .shell { grid-template-columns: 1fr; }
+
+  .sidebar {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    width: 290px;
+    z-index: 45;
+    transform: translateX(-102%);
+    transition: transform 0.22s ease;
+    box-shadow: 8px 0 28px rgba(0, 0, 0, 0.6);
+  }
+  .sidebar.open { transform: none; }
+
+  .content { padding: 26px 20px 70px; }
+  #page table { display: block; overflow-x: auto; }
+  td code { white-space: normal; }
+  h1 { font-size: 29px; }
+  .lede { font-size: 16px; }
+  h2 { font-size: 21px; }
+
+  .tryit-overlay { padding: 0; }
+  .tryit-dialog { height: 100vh; border-radius: 0; border: 0; }
+  .tryit-body { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+  #code { border-right: 0; border-bottom: 1px solid var(--line); }
+  #newTabBtn { display: none; }
+}

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Page setup: character set, phone scaling, browser tab colour -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <title>varun.dev/9626_JS — JavaScript for the Web</title>
+  <meta name="description" content="A free tutorial site for Cambridge International AS &amp; A Level Information Technology 9626, section 21.1 Programming for the web." />
+  <!-- Tab icon: the logo, in white -->
+  <link rel="icon" type="image/svg+xml" href="assets/logo-white.svg" />
+
+  <!-- Fonts: Satoshi is the main text font -->
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" />
+
+  <!-- Material Icons + Material Components for the Web (Material Design 2) -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/material-components-web@14.0.0/dist/material-components-web.min.css" rel="stylesheet" />
+
+  <!-- Our own theme. It comes after the Material CSS so it wins. -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="mdc-typography">
+
+  <!-- Top bar: logo, main links, course badge and the phone menu button -->
+  <header class="topbar mdc-elevation--z4">
+    <!-- Brand: the mark, then two links.
+         "varun.dev" opens the GitHub page in a new tab.
+         "/9626_JS" goes back to the first page. -->
+    <div class="logo">
+      <!-- Logo mark: it links to the first page.
+           White by default, orange on hover, black while you press it.
+           The SVG uses currentColor, so CSS sets the colour. -->
+      <a class="logo-mark" href="#intro" aria-label="9626_JS home">
+        <svg viewBox="0 0 76 74" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <path d="M33.9238 1.82324C35.9239 -0.608582 39.6473 -0.608507 41.6475 1.82324L48.9189 10.666C49.852 11.8006 51.2373 12.4672 52.7061 12.4893L64.1523 12.6611C67.301 12.7085 69.6223 15.62 68.9678 18.7002L66.5889 29.8984C66.2837 31.3353 66.6259 32.834 67.5244 33.9961L74.5264 43.0527C76.4522 45.5439 75.6237 49.1732 72.8076 50.582L62.5693 55.7041C61.2556 56.3613 60.2976 57.5632 59.9492 58.9902L57.2334 70.1113C56.4866 73.1703 53.1326 74.786 50.2754 73.4629L39.8877 68.6514C38.5548 68.034 37.0175 68.034 35.6846 68.6514L25.2969 73.4629C22.4395 74.7864 19.0847 73.1705 18.3379 70.1113L15.623 58.9902C15.2747 57.5632 14.3157 56.3613 13.002 55.7041L2.76367 50.582C-0.0522289 49.1732 -0.880767 45.5438 1.04492 43.0527L8.04785 33.9961C8.94633 32.834 9.28765 31.3353 8.98242 29.8984L6.60352 18.7002C5.94904 15.62 8.27037 12.7085 11.4189 12.6611L22.8662 12.4893C24.3348 12.467 25.7194 11.8004 26.6523 10.666L33.9238 1.82324ZM39.7168 18.3008C39.1855 16.3274 36.3858 16.3274 35.8545 18.3008L32.252 31.6826C32.0666 32.3708 31.528 32.9085 30.8398 33.0938L17.458 36.6963C15.4851 37.2278 15.4852 40.027 17.458 40.5586L30.8398 44.1621C31.5281 44.3474 32.0666 44.885 32.252 45.5732L35.8545 58.9551C36.3858 60.9284 39.1854 60.9284 39.7168 58.9551L43.3203 45.5732C43.5056 44.885 44.0432 44.3474 44.7314 44.1621L58.1133 40.5586C60.0864 40.0271 60.0864 37.2277 58.1133 36.6963L44.7314 33.0938C44.0433 32.9085 43.5057 32.3707 43.3203 31.6826L39.7168 18.3008Z" fill="currentColor"/>
+        </svg>
+      </a>
+      <span class="logo-text">
+        <a class="logo-site" href="https://github.com/gkvarun" target="_blank" rel="noopener">varun.dev</a><a class="logo-course" href="#intro" aria-label="9626_JS home">/9626_JS</a>
+      </span>
+    </div>
+
+    <nav class="topnav" aria-label="Main">
+      <a class="mdc-button" href="#intro"><span class="mdc-button__ripple"></span><span class="mdc-button__label">Tutorials</span></a>
+      <a class="mdc-button" href="#reference"><span class="mdc-button__ripple"></span><span class="mdc-button__label">Reference</span></a>
+      <a class="mdc-button" href="#syllabus-map"><span class="mdc-button__ripple"></span><span class="mdc-button__label">Syllabus map</span></a>
+    </nav>
+
+    <div class="topbar-right">
+      <span class="badge">Cambridge 9626</span>
+      <button class="mdc-icon-button material-icons" id="menuBtn" aria-label="Show menu" aria-expanded="false">menu</button>
+    </div>
+  </header>
+
+  <!-- Two columns on a large screen: side menu, then the page text -->
+  <div class="shell">
+
+    <!-- Side menu: a search box, then the page links that app.js builds -->
+    <aside class="sidebar" id="sidebar">
+      <label class="mdc-text-field mdc-text-field--filled mdc-text-field--with-leading-icon search-field">
+        <span class="mdc-text-field__ripple"></span>
+        <span class="material-icons mdc-text-field__icon mdc-text-field__icon--leading" role="button" tabindex="-1" aria-hidden="true">search</span>
+        <span class="mdc-floating-label" id="searchLabel">Search topics…</span>
+        <input class="mdc-text-field__input" type="search" id="search" aria-labelledby="searchLabel" autocomplete="off" />
+        <span class="mdc-line-ripple"></span>
+      </label>
+      <nav id="sidebarNav" aria-label="Tutorial pages"></nav>
+      <p class="sidebar-foot">Content follows the Cambridge International AS &amp; A Level 9626 syllabus, section 21.1, for exams in 2025–2027.</p>
+    </aside>
+
+    <!-- Page area: app.js writes one page into #page -->
+    <main class="content">
+      <article id="page"></article>
+
+      <!-- Previous and Next links. app.js fills the text and the href. -->
+      <div class="pager" id="pager">
+        <a class="pager-btn prev mdc-button mdc-button--raised" id="prevBtn" href="#"><span class="mdc-button__ripple"></span><span class="mdc-button__label">❮ Previous</span></a>
+        <a class="pager-btn next mdc-button mdc-button--raised" id="nextBtn" href="#"><span class="mdc-button__ripple"></span><span class="mdc-button__label">Next ❯</span></a>
+      </div>
+    </main>
+  </div>
+
+  <!-- Try it yourself editor: hidden until a Try it button is pressed.
+       Left is an editable box, right is the output frame. -->
+  <div class="tryit-overlay" id="tryit" hidden>
+    <div class="tryit-dialog mdc-elevation--z24" role="dialog" aria-modal="true" aria-label="Code editor">
+      <div class="tryit-head">
+        <span class="tryit-title">Try it Yourself</span>
+        <div class="tryit-actions">
+          <button class="btn mdc-button mdc-button--raised btn-run" id="runBtn">
+            <span class="mdc-button__ripple"></span>
+            <span class="material-icons mdc-button__icon" aria-hidden="true">play_arrow</span>
+            <span class="mdc-button__label">Run</span>
+          </button>
+          <button class="btn btn-ghost mdc-button" id="resetBtn"><span class="mdc-button__ripple"></span><span class="mdc-button__label">Reset</span></button>
+          <button class="btn btn-ghost mdc-button" id="newTabBtn"><span class="mdc-button__ripple"></span><span class="mdc-button__label">New tab</span></button>
+          <button class="mdc-icon-button material-icons" id="closeBtn" aria-label="Close editor">close</button>
+        </div>
+      </div>
+      <div class="tryit-body">
+        <textarea id="code" spellcheck="false" wrap="off" aria-label="Source code"></textarea>
+        <div class="tryit-output">
+          <div class="tryit-output-head">Result</div>
+          <iframe id="result" title="Output"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Material Design 2 JavaScript (ripples and text field) -->
+  <script src="https://cdn.jsdelivr.net/npm/material-components-web@14.0.0/dist/material-components-web.min.js"></script>
+  <!-- Prism: adds colours to the code samples, in the style of a code editor -->
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+  <!-- Our own code comes last, so it can use the two libraries above -->
+  <script src="app.js"></script>
+</body>
+</html>
